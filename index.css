@@ -1,0 +1,145 @@
+import { motion } from 'framer-motion';
+import { Video, Image, Palette, Sparkles, CheckCircle, TrendingUp } from 'lucide-react';
+
+export default function ThumbnailServices() {
+  const platforms = [
+    {
+      name: 'YouTube',
+      icon: Video,
+      color: 'from-red-600 to-red-400',
+      gradient: 'bg-red-600/10 border-red-500/20',
+    },
+    {
+      name: 'TikTok',
+      icon: TrendingUp,
+      color: 'from-pink-600 to-cyan-500',
+      gradient: 'bg-pink-600/10 border-pink-500/20',
+    },
+    {
+      name: 'Instagram',
+      icon: Palette,
+      color: 'from-purple-600 via-pink-600 to-orange-400',
+      gradient: 'bg-orange-600/10 border-orange-500/20',
+    },
+  ];
+
+  return (
+    <section id="thumbnails" className="relative py-24 sm:py-32 bg-gray-900">
+      {/* Background Effects */}
+      <div className="absolute inset-0">
+        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-pink-600/5 rounded-full blur-3xl" />
+        <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-purple-600/5 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16 sm:mb-20"
+        >
+          <div className="inline-flex items-center gap-2 bg-pink-600/10 border border-pink-500/20 rounded-full px-5 py-2 mb-6">
+            <Image size={16} className="text-pink-400" />
+            <span className="text-pink-300 text-sm font-medium">صور مصغرة احترافية</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-black text-white mb-4">
+            صناع الصور المصغرة
+            <span className="block bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
+              لكل المنصات
+            </span>
+          </h2>
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            تصميم صور مصغرة جذابة لفيديوهاتك على يوتيوب وتيك توك وإنستغرام
+          </p>
+        </motion.div>
+
+        {/* Platforms */}
+        <div className="grid sm:grid-cols-3 gap-6 mb-12 max-w-4xl mx-auto">
+          {platforms.map((platform, index) => (
+            <motion.div
+              key={platform.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.15 }}
+              className={`text-center p-6 rounded-2xl border ${platform.gradient} hover:scale-105 transition-all`}
+            >
+              <div
+                className={`w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br ${platform.color} flex items-center justify-center mb-4 shadow-lg`}
+              >
+                <platform.icon size={28} className="text-white" />
+              </div>
+              <h3 className="text-white font-bold text-lg">{platform.name}</h3>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Pricing Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-2xl mx-auto"
+        >
+          <div className="relative bg-gradient-to-br from-gray-800/80 to-gray-900/80 border border-pink-500/20 rounded-3xl p-8 sm:p-10 overflow-hidden">
+            {/* Decorative */}
+            <div className="absolute top-0 right-0 w-40 h-40 bg-pink-600/10 rounded-full blur-2xl" />
+            <div className="absolute bottom-0 left-0 w-40 h-40 bg-purple-600/10 rounded-full blur-2xl" />
+
+            <div className="relative z-10">
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-600 to-purple-600 rounded-full px-4 py-1.5 mb-6">
+                <Sparkles size={14} className="text-white" />
+                <span className="text-white text-xs font-bold">باك حصري</span>
+              </div>
+
+              <div className="text-center mb-8">
+                <h3 className="text-2xl sm:text-3xl font-black text-white mb-3">
+                  Pack 3 صور مصغرة
+                </h3>
+                <p className="text-gray-400 mb-6">
+                  اختر أي 3 صور مصغرة لأي منصة تبيها
+                </p>
+                <div className="flex items-baseline justify-center gap-1 mb-2">
+                  <span className="text-5xl sm:text-6xl font-black bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
+                    15
+                  </span>
+                  <span className="text-gray-400 text-xl">درهم</span>
+                </div>
+                <p className="text-pink-400 text-sm font-medium">
+                  فقط 5 درهم للصورة!
+                </p>
+              </div>
+
+              <ul className="space-y-3 mb-8 max-w-md mx-auto">
+                {[
+                  '3 صور مصغرة احترافية',
+                  'تصميم مطابق لمنصتك',
+                  'ألوان جذابة وتأثيرات',
+                  'جودة عالية جداً',
+                  'تعديل واحد مجاني',
+                  'تسليم سريع',
+                ].map((feature, i) => (
+                  <li key={i} className="flex items-center gap-3">
+                    <CheckCircle size={18} className="text-green-400 flex-shrink-0" />
+                    <span className="text-gray-300 text-sm">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="https://wa.me/212699494884?text=مرحباً، أريد طلب باك 3 صور مصغرة بـ 15 درهم من JAWIX STORE"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full text-center py-4 rounded-xl font-bold text-white bg-gradient-to-r from-pink-600 to-purple-600 shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 transition-all hover:scale-105"
+              >
+                اطلب الباك عبر واتساب 🎨
+              </a>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
